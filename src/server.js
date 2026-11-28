@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.set("json spaces", 2);
-
+app.use(express.json());
 app.use("/auth", authRoutes);
 app.use(verificarToken);
 const ERROR_BD = { error: "Error en la base de datos" };
