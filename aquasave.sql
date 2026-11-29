@@ -13,7 +13,7 @@ CREATE TABLE usuarios (
     rol VARCHAR(20) NOT NULL DEFAULT 'usuario'
 );
 
-UPDATE usuarios SET rol = 'usuario  ' WHERE correo = 'mauricio@correo.com';
+UPDATE usuarios SET rol = 'admin' WHERE correo = 'mauricio@correo.com';
 drop TABLE if exists dispositivos;
 CREATE TABLE dispositivos (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
