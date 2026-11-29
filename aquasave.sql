@@ -12,9 +12,8 @@ CREATE TABLE usuarios (
     password VARCHAR(255) NOT NULL,
     rol VARCHAR(20) NOT NULL DEFAULT 'usuario'
 );
-DELETE FROM usuarios
-where correo = 'mauricio@correo.com';
 
+UPDATE usuarios SET rol = 'usuario  ' WHERE correo = 'mauricio@correo.com';
 drop TABLE if exists dispositivos;
 CREATE TABLE dispositivos (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,

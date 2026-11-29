@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import { db } from "./db.js";
 import authRoutes from "./routes/auth.routes.js";
-import { verificarToken } from "./middlewares/auth.middleware.js";
+import { verificarToken, soloAdmin } from "./middlewares/auth.middleware.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -70,7 +70,7 @@ app.get("/dispositivos/:id", async (req, res) => {
 });
 
 // 3. POST /dispositivos  -> INSERT
-app.post("/dispositivos", verificarToken, async (req, res) => {
+app.post("/dispositivos", async (req, res) => {
   try {
     const datos = req.body ?? {};
     const errores = validarDispositivo(datos);
@@ -101,7 +101,7 @@ app.post("/dispositivos", verificarToken, async (req, res) => {
 });
 
 // 4. PUT /dispositivos/:id  -> UPDATE (reemplaza todos los campos)
-app.put("/dispositivos/:id", verificarToken, async (req, res) => {
+app.put("/dispositivos/:id", async (req, res) => {
   try {
     const datos = req.body ?? {};
     const errores = validarDispositivo(datos);
@@ -136,7 +136,7 @@ app.put("/dispositivos/:id", verificarToken, async (req, res) => {
 });
 
 // 5. PATCH /dispositivos/:id  -> UPDATE (solo los campos enviados)
-app.patch("/dispositivos/:id", verificarToken, async (req, res) => {
+app.patch("/dispositivos/:id", async (req, res) => {
   try {
     const datos = req.body ?? {};
     const camposPermitidos = ["nombre", "zona", "estado", "litros_base", "litros_consumidos"];
@@ -195,7 +195,7 @@ app.patch("/dispositivos/:id", verificarToken, async (req, res) => {
 });
 
 // 6. DELETE /dispositivos/:id  -> DELETE
-app.delete("/dispositivos/:id", verificarToken, async (req, res) => {
+app.delete("/dispositivos/:id", soloAdmin, async (req, res) => {
   try {
     const [resultado] = await db.query(
       "DELETE FROM dispositivos WHERE id = ?",
