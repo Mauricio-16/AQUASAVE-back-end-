@@ -1,0 +1,447 @@
+{
+  "info": {
+    "_postman_id": "010eae45-427c-4ab8-bfb2-25593c74e804",
+    "name": "aquasave",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59286435",
+    "_collection_link": "https://go.postman.co/collection/59286435-010eae45-427c-4ab8-bfb2-25593c74e804?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Registro Correcto",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"Mauricio\",\r\n    \"correo\": \"mauricio@correo.com\",\r\n    \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/registro",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "auth",
+            "registro"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Campos Vacios o Incorrectos",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "text"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/registro",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "auth",
+            "registro"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Credenciales Correctas",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"correo\": \"mauricio@correo.com\",\r\n    \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Contraseña Incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"correo\":\"mauricio@correo.com\",\r\n \"password\":\"999999\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Todos",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiY29ycmVvIjoibWF1cmljaW9AY29ycmVvLmNvbSIsImlhdCI6MTc5NTgxNDI2MywiZXhwIjoxNzk1ODIxNDYzfQ.hZ3fuucBLkbtrAefGNOJmw6d3_8walm80Io3iS3iqYQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/dispositivos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Uno por ID",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiY29ycmVvIjoibWF1cmljaW9AY29ycmVvLmNvbSIsImlhdCI6MTc5NTgxNDI2MywiZXhwIjoxNzk1ODIxNDYzfQ.hZ3fuucBLkbtrAefGNOJmw6d3_8walm80Io3iS3iqYQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/dispositivos/3",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos",
+            "3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "ID Inexistenta",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiY29ycmVvIjoibWF1cmljaW9AY29ycmVvLmNvbSIsImlhdCI6MTc5NTgxNDI2MywiZXhwIjoxNzk1ODIxNDYzfQ.hZ3fuucBLkbtrAefGNOJmw6d3_8walm80Io3iS3iqYQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/dispositivos/9999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear con Token",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiY29ycmVvIjoibWF1cmljaW9AY29ycmVvLmNvbSIsImlhdCI6MTc5NTgxNDI2MywiZXhwIjoxNzk1ODIxNDYzfQ.hZ3fuucBLkbtrAefGNOJmw6d3_8walm80Io3iS3iqYQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"AQUASAVE 02\",\r\n    \"zona\": \"Bloque Aulario\",\r\n    \"estado\": \"activo\",\r\n    \"litros_base\": 200,\r\n    \"litros_consumidos\": 100\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/dispositivos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear sin Token",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"Sensor Principal\",\r\n    \"zona\": \"Piscina\",\r\n    \"estado\": \"activo\",\r\n    \"litros_base\": 1000,\r\n    \"litros_consumidos\": 250\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/dispositivos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Datos Invalidos",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiY29ycmVvIjoibWF1cmljaW9AY29ycmVvLmNvbSIsImlhdCI6MTc5NTgxNDI2MywiZXhwIjoxNzk1ODIxNDYzfQ.hZ3fuucBLkbtrAefGNOJmw6d3_8walm80Io3iS3iqYQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"\",\r\n    \"zona\": \"\",\r\n    \"estado\": \"desconocido\",\r\n    \"litros_base\": -10,\r\n    \"litros_consumidos\": -5\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/dispositivos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reemplazar todos los campos",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiY29ycmVvIjoibWF1cmljaW9AY29ycmVvLmNvbSIsImlhdCI6MTc5NTgxNDI2MywiZXhwIjoxNzk1ODIxNDYzfQ.hZ3fuucBLkbtrAefGNOJmw6d3_8walm80Io3iS3iqYQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nombre\": \"AQUASAVE 01\",\r\n    \"zona\": \"Bloque Principal\",\r\n    \"estado\": \"activo\",\r\n    \"litros_base\": 120,\r\n    \"litros_consumidos\": 78\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/dispositivos/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar solo estado",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiY29ycmVvIjoibWF1cmljaW9AY29ycmVvLmNvbSIsImlhdCI6MTc5NTgxNDI2MywiZXhwIjoxNzk1ODIxNDYzfQ.hZ3fuucBLkbtrAefGNOJmw6d3_8walm80Io3iS3iqYQ",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"estado\":\"mantenim\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/dispositivos/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Borrar uno existente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/dispositivos/4",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos",
+            "4"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Borrar uno inexistente",
+      "request": {
+        "auth": {
+          "type": "bearer"
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/dispositivos/9999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "dispositivos",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
